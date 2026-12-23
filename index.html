@@ -9,7 +9,7 @@
   body { margin: 0; background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; }
   main { max-width: 700px; margin: 0 auto; padding: 32px 20px; }
   h1 { font-size: 30px; line-height: 1.25; margin: 8px 0 24px; }
-  h2 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 0; }
   p { font-size: 17px; line-height: 1.45; margin: 0; }
   button { display: block; width: 100%; min-height: 64px; margin: 0 0 12px; padding: 14px 18px;
     background: #add8e6; color: #000; border: 0; border-radius: 8px; font: inherit; font-size: 19px;
@@ -40,39 +40,39 @@ const QUESTIONS = {
 };
 const END = 10;
 
-// Products: [title, description]
+// Products
 const PRODUCTS = [
-  ["Rewards Checking", "Earns a higher rate when you use your debit card"],
-  ["Everyday Checking", "No monthly fees or balance requirements"],
-  ["Revive Checking", "A fresh-start checking account after a financial setback"],
-  ["Student Checking", "For ages 14–17: no minimum balance, builds money skills"],
-  ["Secondary Savings", "A separate account for a trip, gifts or any goal"],
-  ["Holiday Club", "Save all year so holiday money is ready when the season arrives"],
-  ["Money Market", "Higher dividends with access anytime; $1,500 to open"],
-  ["Money Marketplus", "Tiered rates that reward larger balances"],
-  ["Share Certificate (3–12 mo)", "Lock in a guaranteed rate for a few months"],
-  ["Share Certificate (1–5 yr)", "Lock in a guaranteed rate for longer-term growth"],
-  ["Traditional IRA", "Tax-deferred retirement savings"],
-  ["Roth IRA", "Retirement savings that can grow tax-free"],
-  ["Coverdell Education Savings", "Tax-advantaged savings for a child's education"],
-  ["New Auto Loan", "Financing for a brand-new vehicle"],
-  ["Used Auto Loan", "Financing for a pre-owned vehicle"],
-  ["Auto Loan Refinance", "Move your current car loan to lower your payment"],
-  ["Boat, RV & Motorcycle Loan", "Financing for the fun stuff"],
-  ["Signature Rewards Visa", "1.5 points per $1 on everything, 0% intro APR for 12 months, no annual fee; limits $5K–$20K"],
-  ["Platinum Rewards Visa", "Budget-friendly rates, low intro APR and no balance transfer fee"],
-  ["Share Secured Visa", "A Visa with a limit tied to your savings, for when qualifying is tough"],
-  ["Student Visa", "A first Visa for young people ages 18–24"],
-  ["Home Mortgage", "Fixed or adjustable rates for buying a home. Ask about VA loans for veterans and service members, FHA loans with a lower down payment, and USDA loans for rural and small-town areas."],
-  ["First-Time Homebuyer Loan", "Built for buying your first home. Ask about Home Buyer Assistance grants toward your down payment and closing costs."],
-  ["Home Loan Refinance", "Refinance for a better rate or term"],
-  ["Home Equity Loan", "A lump sum at a fixed rate, using your home's equity"],
-  ["Home Equity Line of Credit", "Borrow as you go for projects, using your home's equity"],
-  ["Signature Loan", "A fixed-rate personal loan, great for consolidating debt"],
-  ["Credit Builder Loan", "Build or rebuild credit while you save"],
-  ["Share Secured Loan", "Our lowest rate, borrowing against your own savings"],
-  ["Personal Line of Credit", "A cushion you can draw from when you need it"],
-  ["Quick Cash", "Up to $500, no credit check, six months to repay"]
+  "Rewards Checking",
+  "Everyday Checking",
+  "Revive Checking",
+  "Student Checking",
+  "Secondary Savings",
+  "Holiday Club",
+  "Money Market",
+  "Money Marketplus",
+  "Share Certificate (3–12 mo)",
+  "Share Certificate (1–5 yr)",
+  "Traditional IRA",
+  "Roth IRA",
+  "Coverdell Education Savings",
+  "New Auto Loan",
+  "Used Auto Loan",
+  "Auto Loan Refinance",
+  "Boat, RV & Motorcycle Loan",
+  "Signature Rewards Visa",
+  "Platinum Rewards Visa",
+  "Share Secured Visa",
+  "Student Visa",
+  "Home Mortgage",
+  "First-Time Homebuyer Loan",
+  "Home Loan Refinance",
+  "Home Equity Loan",
+  "Home Equity Line of Credit",
+  "Signature Loan",
+  "Credit Builder Loan",
+  "Share Secured Loan",
+  "Personal Line of Credit",
+  "Quick Cash"
 ];
 
 // Results tab, 3 characters per score (row 0 = score 0). Each character is a product: A = first product, . = no pick
@@ -104,11 +104,10 @@ function render() {
   const number = currentQuestion();
   if (number === END) {
     add(app, "h1", "Products to explore");
-    picksFor(score()).forEach(([title, description]) => {
+    picksFor(score()).forEach(title => {
       const card = add(app, "div");
       card.className = "pick";
       add(card, "h2", title);
-      add(card, "p", description);
     });
     add(app, "p", "Included with membership: Base Savings, plus a debit card with any checking account.").className = "also";
   } else {
